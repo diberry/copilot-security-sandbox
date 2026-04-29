@@ -16,6 +16,20 @@ if [[ ! -f .env ]]; then
   echo "❌ Error: .env not found. Run: cp env.template .env"
   exit 1
 fi
+
+# Check .env file permissions on Unix-like systems
+if [[ -f .env ]]; then
+  if command -v stat &>/dev/null; then
+    # Try GNU stat first, then BSD stat
+    PERMS=$(stat -c %a .env 2>/dev/null || stat -f %Lp .env 2>/dev/null || echo "")
+    if [[ -n "$PERMS" && "$PERMS" != "600" ]]; then
+      echo "⚠️  Warning: .env is not restricted to owner-only (current: $PERMS)"
+      echo "   Recommended: chmod 600 .env"
+      echo ""
+    fi
+  fi
+fi
+
 source .env
 
 # Validate required credentials
@@ -71,4 +85,4 @@ echo "   Azure: $AZURE_USER"
 echo "   GitHub: $GH_USER"
 echo ""
 
-exec copilot
+gh copilot

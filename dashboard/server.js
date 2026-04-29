@@ -94,7 +94,8 @@ const server = http.createServer((req, res) => {
 </html>`);
 });
 
-server.listen(PORT, () => {
+// Bind to localhost only (127.0.0.1) to prevent network exposure
+server.listen(PORT, '127.0.0.1', () => {
   console.log(`🖥️  Dashboard running on http://localhost:${PORT}`);
   console.log('   Auto-refreshes every 5 seconds');
   console.log('   Press Ctrl+C to stop');

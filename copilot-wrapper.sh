@@ -52,9 +52,9 @@ cmd "Launching Copilot CLI..."
 echo "   Session log: $LOG_FILE"
 echo ""
 
-# Log session start
+# Log session start (using portable date format for macOS compatibility)
 {
-  echo "=== Session Started: $(date -Iseconds) ==="
+  echo "=== Session Started: $(date -u +"%Y-%m-%dT%H:%M:%SZ") ==="
   echo "Mode: $MODE"
   echo "Azure: $(az account show --query user.name -o tsv 2>/dev/null || echo 'not logged in')"
   echo "GitHub: $(gh auth status 2>&1 | grep -o 'as [^ ]*' | head -1 || echo 'not authed')"
@@ -62,4 +62,4 @@ echo ""
 } > "$LOG_FILE"
 
 # Launch Copilot with tee for logging
-copilot 2>&1 | tee -a "$LOG_FILE"
+gh copilot 2>&1 | tee -a "$LOG_FILE"
