@@ -1,19 +1,11 @@
 {
-  "$schema": "https://json-schema.org/draft-07/schema",
-  "name": "copilot-sandbox-agent",
-  "description": "Sandboxed Copilot CLI MCP configuration with narrow permissions",
-  "azure": {
-    "auth": "servicePrincipal",
-    "note": "Uses AZURE_CLIENT_ID/SECRET/TENANT from environment"
-  },
-  "github": {
-    "auth": "token",
-    "note": "Uses GITHUB_TOKEN from environment (GitHub App installation token)"
-  },
-  "tools": [
-    "repo",
-    "issues",
-    "pullRequests",
-    "azure"
-  ]
+  "mcpServers": {
+    "github": {
+      "command": "gh",
+      "args": ["mcp-server"],
+      "env": {
+        "GH_TOKEN": "${GITHUB_TOKEN}"
+      }
+    }
+  }
 }

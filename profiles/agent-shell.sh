@@ -18,6 +18,9 @@ fi
 # shellcheck source=/dev/null
 source "$ENV_FILE"
 
+# Save original PS1 before modifying
+export _ORIG_PS1="${PS1:-}"
+
 # Validate required vars
 missing=()
 [[ -z "$AZURE_CLIENT_ID" ]] && missing+=("AZURE_CLIENT_ID")
@@ -32,6 +35,9 @@ fi
 
 # Set mode indicator
 export SANDBOX_MODE="agent"
+
+# Set visual prompt indicator
+export PS1="[🔒 AGENT] ${_ORIG_PS1:-\u@\h:\w\$ }"
 
 # Set Copilot token if not explicitly overridden
 if [[ -z "$COPILOT_GITHUB_TOKEN" && -n "$GITHUB_TOKEN" ]]; then

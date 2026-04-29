@@ -2,6 +2,17 @@
 
 Run GitHub Copilot CLI under a **sandboxed identity** — a GitHub App + Azure Service Principal — instead of your personal credentials. This gives you least-privilege access scoped to specific repos and resource groups.
 
+## ⚠️ Security Model
+
+**This provides identity SWITCHING and organizational separation, NOT OS-level sandboxing.**
+
+- ✅ **What it does:** Isolates credentials at the application level (Azure SP + GitHub App)
+- ✅ **Benefits:** Reduces blast radius, improves auditability, enforces least privilege
+- ❌ **What it doesn't do:** Provide OS-level isolation (no container/VM boundary)
+- ⚠️ **Risk:** A determined attacker with shell access could bypass these controls
+
+**For true isolation:** Use containers (Docker, Podman) or VMs instead of shell profile switching.
+
 ## Why?
 
 | Personal credentials | Sandboxed identity |
@@ -156,7 +167,7 @@ copilot-cli-sandbox/
 ├── .env                      # Your secrets (git-ignored)
 ├── .gitignore
 ├── env.template              # Template for .env
-├── mcp.config.json           # MCP tool permissions
+├── mcp.config.json           # MCP server config (example, schema may evolve)
 ├── README.md                 # This file
 ├── QUICKSTART.md             # Fast-path guide
 ├── setup.sh                  # Full setup + launch
@@ -183,6 +194,8 @@ copilot-cli-sandbox/
 4. **Token rotation** — rotate the SP password periodically with `az ad sp credential reset`.
 5. **Audit** — GitHub App activity is logged under the App's audit log, separate from your personal activity.
 6. **Private key storage** — store `.pem` files outside the repo or in a secrets manager. The path in `.env` can point anywhere.
+7. **MCP config** — `mcp.config.json` is an example configuration. The Copilot CLI MCP schema is still evolving; adjust as needed.
+8. **File permissions** — keep `.env` restricted: `chmod 600 .env` on Unix systems.
 
 ## Troubleshooting
 

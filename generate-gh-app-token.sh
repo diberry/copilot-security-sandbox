@@ -102,11 +102,9 @@ EXPIRES=$(echo "$BODY" | grep -o '"expires_at":"[^"]*"' | head -1 | cut -d'"' -f
 echo "✅ Installation token generated!"
 echo "   Expires: $EXPIRES"
 echo ""
-echo "Token: $TOKEN"
-echo ""
 
 # Optionally update .env
-read -rp "Update GITHUB_TOKEN in .env? [y/N] " UPDATE
+read -rp "Write token to .env? [y/N] " UPDATE
 if [[ "$UPDATE" =~ ^[Yy]$ ]]; then
   if grep -q "^GITHUB_TOKEN=" "$ENV_FILE" 2>/dev/null; then
     sed -i.bak "s|^GITHUB_TOKEN=.*|GITHUB_TOKEN=$TOKEN|" "$ENV_FILE"
@@ -115,4 +113,6 @@ if [[ "$UPDATE" =~ ^[Yy]$ ]]; then
     echo "GITHUB_TOKEN=$TOKEN" >> "$ENV_FILE"
   fi
   echo "✅ .env updated with new token"
+else
+  echo "ℹ️  Token not written. Check .env or re-run with --write flag"
 fi
