@@ -1,0 +1,14 @@
+# Secrets
+.env
+*.pem
+*.key
+
+# Session logs
+dashboard/session.log
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
